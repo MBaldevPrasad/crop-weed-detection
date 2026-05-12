@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Dashboard - AI Agricultural System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 40px 0;
+        }
+
+        .dashboard-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h2 {
+            color: #2d572c;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control, .form-select {
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            padding: 12px 15px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .icon {
+            margin-right: 8px;
+        }
+
+        .info-card {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-card h5 {
+            color: #2d572c;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .info-card p {
+            color: #555;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .previous-sessions {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .session-item {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .session-item:hover {
+            background-color: #e9ecef;
+        }
+
+        .btn-continue {
+            padding: 6px 15px;
+            font-size: 14px;
+            border-radius: 5px;
+        }
+        
+        .btn-view-report {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+        
+        .btn-view-report:hover {
+            background-color: #218838;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <div class="header">
+        <h2><i class="fas fa-seedling icon"></i>Crop & Farm Information Dashboard</h2>
+        <p>Enter your crop and farm details to begin AI-powered analysis</p>
+    </div>
+
+    <div class="info-card">
+        <h5><i class="fas fa-info-circle icon"></i>How it works</h5>
+        <p>
+            1. Fill in your crop and farm details below<br>
+            2. Submit to create a new analysis session<br>
+            3. Upload crop images for weed, pest, and disease detection<br>
+            4. Get AI-powered recommendations for your farm
+        </p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label class="form-label" for="id_crop_type">
+                <i class="fas fa-wheat-awn icon"></i>{{ form.crop_type.label }}
+            </label>
+            {{ form.crop_type }}
+            {% if form.crop_type.errors %}
+                <div class="text-danger mt-1">{{ form.crop_type.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="id_farm_size_acres">
+                <i class="fas fa-map icon"></i>{{ form.farm_size_acres.label }}
+            </label>
+            {{ form.farm_size_acres }}
+            {% if form.farm_size_acres.errors %}
+                <div class="text-danger mt-1">{{ form.farm_size_acres.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="id_soil_type">
+                <i class="fas fa-mountain icon"></i>{{ form.soil_type.label }}
+            </label>
+            {{ form.soil_type }}
+            {% if form.soil_type.errors %}
+                <div class="text-danger mt-1">{{ form.soil_type.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="id_location">
+                <i class="fas fa-location-dot icon"></i>{{ form.location.label }}
+            </label>
+            {{ form.location }}
+            {% if form.location.errors %}
+                <div class="text-danger mt-1">{{ form.location.errors }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-arrow-right icon"></i>Continue to Image Analysis
+        </button>
+    </form>
+
+    {% if previous_sessions %}
+    <div class="previous-sessions">
+        <h5><i class="fas fa-history icon"></i>Your Recent Sessions</h5>
+        {% for item in previous_sessions %}
+        <div class="session-item">
+            <div>
+                <strong>{{ item.session.crop_type|title }}</strong> - {{ item.session.farm_size_acres }} acres
+                <br>
+                <small class="text-muted">{{ item.session.created_at|date:"M d, Y - h:i A" }}</small>
+                {% if item.has_recommendations %}
+                    <br><span class="badge bg-success mt-1">✓ Completed</span>
+                {% else %}
+                    <br><span class="badge bg-warning text-dark mt-1">⚡ In Progress</span>
+                {% endif %}
+            </div>
+            {% if item.has_recommendations %}
+                <a href="{% url 'view_session' item.session.id %}" class="btn btn-sm btn-view-report btn-continue">
+                    <i class="fas fa-file-medical"></i> View Report
+                </a>
+            {% else %}
+                <a href="{% url 'view_session' item.session.id %}" class="btn btn-sm btn-outline-primary btn-continue">
+                    Continue <i class="fas fa-chevron-right"></i>
+                </a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+
+<div class="text-center mt-4" style="color: white;">
+    <p>Mansoor &copy; 2025 AI Agricultural System</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Weed Impact Analysis</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .container {
+            max-width: 800px;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            padding: 25px;
+        }
+        .detection-result {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+        .weed-name {
+            font-size: 28px;
+            font-weight: bold;
+            color: #28a745;
+        }
+        .form-label {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        .coverage-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .form-range {
+            height: 10px;
+        }
+        .form-range::-webkit-slider-thumb {
+            width: 25px;
+            height: 25px;
+            background: #667eea;
+        }
+        .form-check-input:checked {
+            background-color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            border-radius: 10px;
+            width: 100%;
+        }
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .btn-home {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            padding: 10px 25px;
+            font-weight: 600;
+            color: white;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .help-text {
+            font-size: 14px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Home Button -->
+    <a href="{% url 'profile' %}" class="btn-home">
+        <i class="fas fa-home"></i> Home
+    </a>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="mb-0"><i class="fas fa-chart-line"></i> Weed Impact Analysis</h3>
+            <p class="mb-0 mt-2">Help us understand the severity to provide accurate recommendations</p>
+        </div>
+        <div class="card-body p-4">
+            
+            <!-- Detection Result Summary -->
+            <div class="detection-result">
+                <h5><i class="fas fa-check-circle text-success"></i> Detected Weed</h5>
+                <div class="weed-name">{{ detection.final_prediction }}</div>
+                <p class="mb-0 mt-2"><strong>Crop:</strong> {{ crop_session.get_crop_type_display }} | 
+                   <strong>Farm Size:</strong> {{ crop_session.farm_size_acres }} acres | 
+                   <strong>Soil:</strong> {{ crop_session.get_soil_type_display }}</p>
+            </div>
+
+            <form method="post">
+                {% csrf_token %}
+                
+                <!-- Weed Coverage Percentage -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fas fa-percentage"></i> {{ form.weed_coverage_percentage.label }}
+                    </label>
+                    <div class="coverage-display" id="coverageValue">30%</div>
+                    <input type="range" 
+                           class="form-range" 
+                           name="weed_coverage_percentage"
+                           min="0" 
+                           max="100" 
+                           step="5" 
+                           value="30"
+                           id="coverageRange"
+                           oninput="document.getElementById('coverageValue').innerText = this.value + '%'">
+                    <div class="d-flex justify-content-between mt-2">
+                        <small class="text-muted">0% - No weeds</small>
+                        <small class="text-muted">50% - Half field</small>
+                        <small class="text-muted">100% - Entire field</small>
+                    </div>
+                    <div class="help-text">{{ form.weed_coverage_percentage.help_text }}</div>
+                </div>
+
+                <!-- Crop Growth Stage -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fas fa-seedling"></i> {{ form.crop_growth_stage.label }}
+                    </label>
+                    {% for choice in form.crop_growth_stage %}
+                        <div class="form-check mb-2">
+                            {{ choice.tag }}
+                            <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                {{ choice.choice_label }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                    <div class="help-text">{{ form.crop_growth_stage.help_text }}</div>
+                </div>
+
+                <!-- Time Noticed -->
+                <div class="mb-4">
+                    <label class="form-label">
+                        <i class="fas fa-clock"></i> {{ form.time_noticed.label }}
+                    </label>
+                    {% for choice in form.time_noticed %}
+                        <div class="form-check mb-2">
+                            {{ choice.tag }}
+                            <label class="form-check-label" for="{{ choice.id_for_label }}">
+                                {{ choice.choice_label }}
+                            </label>
+                        </div>
+                    {% endfor %}
+                    <div class="help-text">{{ form.time_noticed.help_text }}</div>
+                </div>
+
+                <button type="submit" class="btn btn-submit">
+                    <i class="fas fa-magic"></i> Generate Smart Recommendations
+                </button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

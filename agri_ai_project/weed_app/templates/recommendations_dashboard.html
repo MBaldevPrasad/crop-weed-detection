@@ -1,0 +1,398 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Enhancement Recommendations</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 30px 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .header-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .header-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .info-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2d3748;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+        .impact-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .impact-box.high {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        .impact-box.critical {
+            background: linear-gradient(135deg, #f85032 0%, #e73827 100%);
+        }
+        .metric {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        .metric-label {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .recommendation-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #28a745;
+        }
+        .recommendation-item h5 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+        .cost-badge {
+            background: #ffeaa7;
+            color: #2d3436;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .weather-box {
+            background: linear-gradient(135deg, #00b4db 0%, #0083b0 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        .forecast-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        .yield-comparison {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+        .yield-box {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            flex: 1;
+            margin: 0 10px;
+        }
+        .yield-box.positive {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+        .action-plan {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            white-space: pre-line;
+        }
+        .btn-action {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        .btn-home {
+            background: linear-gradient(135deg, #2196f3 0%, #64b5f6 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin: 5px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.4);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- Header Section -->
+    <div class="header-section">
+        <h1><i class="fas fa-leaf"></i> Crop Enhancement Plan</h1>
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fas fa-wheat-awn"></i>
+                <strong>Crop:</strong> {{ crop_session.get_crop_type_display }}
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map"></i>
+                <strong>Farm:</strong> {{ crop_session.farm_size_acres }} acres
+            </div>
+            <div class="info-item">
+                <i class="fas fa-mountain"></i>
+                <strong>Soil:</strong> {{ crop_session.get_soil_type_display }}
+            </div>
+            <div class="info-item">
+                <i class="fas fa-bug"></i>
+                <strong>Weed:</strong> {{ detection.final_prediction }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Impact Analysis -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-exclamation-triangle"></i> Impact Analysis</h2>
+        
+        <div class="impact-box {{ impact.severity_level }}">
+            <div class="row">
+                <div class="col-md-3 text-center">
+                    <h3>{{ impact.weed_coverage_percentage|floatformat:0 }}%</h3>
+                    <p>Weed Coverage</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h3>{{ impact.crop_damage_score }}/10</h3>
+                    <p>Damage Score</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h3>{{ impact.get_severity_level_display }}</h3>
+                    <p>Severity</p>
+                </div>
+                <div class="col-md-3 text-center">
+                    <h3>{{ impact.estimated_yield_loss_percentage|floatformat:1 }}%</h3>
+                    <p>Estimated Loss</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-warning">
+            <i class="fas fa-lightbulb"></i> <strong>Urgency Level:</strong> 
+            {% if impact.urgency_level == 'urgent' %}
+                <span class="badge bg-danger">URGENT - Immediate Action Required</span>
+            {% elif impact.urgency_level == 'important' %}
+                <span class="badge bg-warning text-dark">IMPORTANT - Act Within a Week</span>
+            {% else %}
+                <span class="badge bg-info">MONITOR - Regular Treatment</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Weather Information -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-cloud-sun"></i> Weather Conditions</h2>
+        
+        <div class="weather-box">
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <h2><i class="fas fa-temperature-high"></i> {{ weather.temperature }}°C</h2>
+                    <p>Temperature</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h2><i class="fas fa-tint"></i> {{ weather.humidity }}%</h2>
+                    <p>Humidity</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <h2><i class="fas fa-wind"></i> {{ weather.wind_speed }} km/h</h2>
+                    <p>Wind Speed</p>
+                </div>
+            </div>
+            <div class="mt-3">
+                <strong><i class="fas fa-spray-can"></i> Best Spraying Time:</strong><br>
+                {{ weather_record.best_spraying_time }}
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <h5>3-Day Forecast:</h5>
+            {% for day in forecast %}
+                <div class="col-md-4">
+                    <div class="forecast-item">
+                        <strong>{{ day.date }}</strong><br>
+                        {{ day.temp }}°C<br>
+                        <i class="fas fa-cloud"></i> {{ day.condition }}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Herbicide Recommendations -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-spray-can"></i> Herbicide Recommendations</h2>
+        
+        <div class="recommendation-item">
+            <h5>{{ herbicide.name }}</h5>
+            <div class="row">
+                <div class="col-md-4">
+                    <strong>Quantity:</strong> {{ herbicide.quantity }} {{ herbicide.unit }}
+                </div>
+                <div class="col-md-4">
+                    <strong>Application:</strong> {{ herbicide.application_time }}
+                </div>
+                <div class="col-md-4">
+                    <strong>Cost:</strong> <span class="cost-badge">₹{{ herbicide.cost|floatformat:0 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fertilizer Recommendations -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-seedling"></i> Fertilizer Recommendations</h2>
+        
+        <div class="recommendation-item">
+            <h5>{{ fertilizer.type }}</h5>
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Total Quantity:</strong> {{ fertilizer.total_quantity }} kg<br>
+                    <strong>Schedule:</strong> {{ fertilizer.schedule }}
+                </div>
+                <div class="col-md-6 text-end">
+                    <strong>Estimated Cost:</strong><br>
+                    <span class="cost-badge">₹{{ fertilizer.cost|floatformat:0 }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Water Requirements -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-water"></i> Water Requirements</h2>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="metric-value">{{ water.daily|floatformat:0 }}</div>
+                    <div class="metric-label">Liters per Day</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="metric-value">{{ water.weekly|floatformat:0 }}</div>
+                    <div class="metric-label">Liters per Week</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="metric">
+                    <div class="metric-label" style="font-size: 1rem;"><strong>Schedule:</strong></div>
+                    <div style="margin-top: 10px;">{{ water.schedule }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Yield Prediction -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-chart-line"></i> Yield Prediction & Revenue Impact</h2>
+        
+        <div class="yield-comparison">
+            <div class="yield-box">
+                <h6>Baseline Yield</h6>
+                <h3>{{ yield_pred.baseline }} quintals</h3>
+                <small>Expected without weeds</small>
+            </div>
+            <div class="yield-box">
+                <h6>Without Treatment</h6>
+                <h3 class="text-danger">{{ yield_pred.without_treatment }} quintals</h3>
+                <small>If no action taken</small>
+            </div>
+            <div class="yield-box positive">
+                <h6>With Treatment</h6>
+                <h3 class="text-success">{{ yield_pred.with_treatment }} quintals</h3>
+                <small>After following plan</small>
+            </div>
+        </div>
+
+        <div class="alert alert-success">
+            <h5><i class="fas fa-dollar-sign"></i> Financial Impact</h5>
+            <p class="mb-0">
+                <strong>Potential Recovery:</strong> +{{ yield_pred.potential_recovery }} quintals<br>
+                <strong>Revenue Impact:</strong> <span style="font-size: 1.5rem; font-weight: bold;">+₹{{ yield_pred.revenue_impact|floatformat:0 }}</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Action Plan -->
+    <div class="section-card">
+        <h2 class="section-title"><i class="fas fa-tasks"></i> Recommended Action Plan</h2>
+        
+        <div class="action-plan">{{ action_plan }}</div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="section-card text-center">
+        <h5>What would you like to do next?</h5>
+        <a href="{% url 'profile' %}" class="btn btn-home">
+            <i class="fas fa-home"></i> Home
+        </a>
+        <a href="{% url 'crop_dashboard' %}" class="btn btn-action">
+            <i class="fas fa-plus"></i> Start New Analysis
+        </a>
+        <a href="{% url 'user_dashboard' %}" class="btn btn-action">
+            <i class="fas fa-chart-line"></i> My Dashboard
+        </a>
+        <button onclick="window.print()" class="btn btn-action">
+            <i class="fas fa-print"></i> Print Report
+        </button>
+    </div>
+
+</div>
+
+</body>
+</html>

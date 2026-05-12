@@ -1,0 +1,386 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - AI Agricultural System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px 0;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h2 {
+            color: #2d572c;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .dashboard-header p {
+            color: #666;
+            margin: 5px 0 0 0;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .stat-card p {
+            color: #666;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .stat-green i { color: #28a745; }
+        .stat-blue i { color: #007bff; }
+        .stat-purple i { color: #6f42c1; }
+        .stat-orange i { color: #fd7e14; }
+
+        .session-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .session-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .session-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .session-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #2d572c;
+            margin: 0;
+        }
+
+        .session-date {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .session-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-item i {
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .detail-item strong {
+            color: #333;
+        }
+
+        .detections-section {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .detection-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detection-prediction {
+            background: #28a745;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .btn-action {
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-new-session {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+        }
+
+        .btn-new-session:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-continue {
+            background: #667eea;
+            color: white;
+            border: none;
+        }
+
+        .btn-continue:hover {
+            background: #5568d3;
+        }
+
+        .no-sessions {
+            background: white;
+            padding: 60px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .no-sessions i {
+            font-size: 80px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .no-sessions h4 {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .navbar-custom {
+            background: white;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-custom a {
+            color: #333;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .navbar-custom a:hover {
+            background: #f0f0f0;
+        }
+
+        .timeline-badge {
+            background: #667eea;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navigation -->
+    <div class="navbar-custom d-flex justify-content-between align-items-center px-4">
+        <div>
+            <a href="{% url 'profile' %}"><i class="fas fa-home"></i> Home</a>
+            <a href="{% url 'user_dashboard' %}" class="active"><i class="fas fa-chart-line"></i> My Dashboard</a>
+            <a href="{% url 'crop_dashboard' %}"><i class="fas fa-plus-circle"></i> New Analysis</a>
+        </div>
+        <div>
+            <a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <h2><i class="fas fa-chart-bar"></i> Welcome back, {{ user.username }}!</h2>
+        <p>Track your agricultural analysis activity and insights</p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="stats-container">
+        <div class="stat-card stat-green">
+            <i class="fas fa-seedling"></i>
+            <h3>{{ total_sessions }}</h3>
+            <p>Total Crop Sessions</p>
+        </div>
+        <div class="stat-card stat-blue">
+            <i class="fas fa-image"></i>
+            <h3>{{ total_detections }}</h3>
+            <p>Images Analyzed</p>
+        </div>
+        <div class="stat-card stat-purple">
+            <i class="fas fa-wheat-awn"></i>
+            <h3>{{ unique_crops }}</h3>
+            <p>Different Crops</p>
+        </div>
+        <div class="stat-card stat-orange">
+            <i class="fas fa-map"></i>
+            <h3>{{ total_acres }}</h3>
+            <p>Total Acres Managed</p>
+        </div>
+    </div>
+
+    <!-- Action Button -->
+    <div class="text-center mb-4">
+        <a href="{% url 'crop_dashboard' %}" class="btn btn-new-session btn-lg">
+            <i class="fas fa-plus-circle"></i> Start New Analysis Session
+        </a>
+    </div>
+
+    <!-- Sessions List -->
+    <h3 style="color: white; margin-bottom: 20px;"><i class="fas fa-history"></i> Your Activity</h3>
+
+    {% if crop_sessions %}
+        {% for item in sessions_with_status %}
+        <div class="session-card">
+            <div class="session-header">
+                <div>
+                    <h4 class="session-title">
+                        <i class="fas fa-wheat-awn"></i> {{ item.session.get_crop_type_display }}
+                        <span class="timeline-badge">Session #{{ item.session.id }}</span>
+                        {% if item.has_recommendations %}
+                            <span class="badge bg-success ms-2">✓ Completed</span>
+                        {% else %}
+                            <span class="badge bg-warning text-dark ms-2">⚡ In Progress</span>
+                        {% endif %}
+                    </h4>
+                    <p class="session-date">
+                        <i class="far fa-calendar"></i> {{ item.session.created_at|date:"F d, Y" }} at {{ item.session.created_at|date:"h:i A" }}
+                    </p>
+                </div>
+                {% if item.has_recommendations %}
+                    <a href="{% url 'view_session' item.session.id %}" class="btn btn-success btn-action">
+                        <i class="fas fa-file-medical"></i> View Report
+                    </a>
+                {% else %}
+                    <a href="{% url 'view_session' item.session.id %}" class="btn btn-continue btn-action">
+                        <i class="fas fa-arrow-right"></i> Continue
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="session-details">
+                <div class="detail-item">
+                    <i class="fas fa-map"></i>
+                    <span><strong>Farm Size:</strong> {{ item.session.farm_size_acres }} acres</span>
+                </div>
+                <div class="detail-item">
+                    <i class="fas fa-mountain"></i>
+                    <span><strong>Soil Type:</strong> {{ item.session.get_soil_type_display }}</span>
+                </div>
+                {% if item.session.location %}
+                <div class="detail-item">
+                    <i class="fas fa-location-dot"></i>
+                    <span><strong>Location:</strong> {{ item.session.location }}</span>
+                </div>
+                {% endif %}
+                <div class="detail-item">
+                    <i class="fas fa-image"></i>
+                    <span><strong>Images Analyzed:</strong> {{ item.session.detections.count }}</span>
+                </div>
+            </div>
+
+            {% if item.session.detections.all %}
+            <div class="detections-section">
+                <h6><i class="fas fa-microscope"></i> Detection Results ({{ item.session.detections.count }})</h6>
+                {% for detection in item.session.detections.all %}
+                <div class="detection-item">
+                    <div>
+                        <strong>Detection #{{ forloop.counter }}</strong>
+                        <br>
+                        <small class="text-muted">
+                            <i class="far fa-clock"></i> {{ detection.detected_at|date:"M d, Y - h:i A" }}
+                        </small>
+                    </div>
+                    <div class="detection-prediction">
+                        {{ detection.final_prediction }}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="alert alert-info mb-0 mt-3">
+                <i class="fas fa-info-circle"></i> No images analyzed yet. Click "Continue" to upload images.
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+    {% else %}
+        <div class="no-sessions">
+            <i class="fas fa-chart-line"></i>
+            <h4>No activity yet</h4>
+            <p class="text-muted mb-4">Start your first crop analysis session to see your dashboard come to life!</p>
+            <a href="{% url 'crop_dashboard' %}" class="btn btn-new-session btn-lg">
+                <i class="fas fa-plus-circle"></i> Create Your First Session
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="text-center mt-5 pb-4" style="color: white;">
+    <p>Mansoor &copy; 2025 AI Agricultural System</p>
+</div>
+
+</body>
+</html>

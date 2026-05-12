@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Crop Weed Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-image: url("{% static 'D:\Crop Weed Detection\agri_ai_project\static\images\reg-bg.jpg' %}");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 30px 20px;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(27, 94, 32, 0.75), rgba(46, 125, 50, 0.7), rgba(27, 94, 32, 0.8));
+            z-index: 1;
+        }
+
+        .bg-circle {
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(139, 195, 74, 0.1);
+            animation: float 20s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        .circle-1 {
+            width: 350px;
+            height: 350px;
+            top: -80px;
+            right: -80px;
+            animation-delay: 0s;
+        }
+
+        .circle-2 {
+            width: 250px;
+            height: 250px;
+            bottom: -60px;
+            left: -60px;
+            animation-delay: 7s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(10deg); }
+        }
+
+        .container-fluid {
+            position: relative;
+            z-index: 2;
+        }
+
+        .register-container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.13);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 45px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-container {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-ring {
+            width: 95px;
+            height: 95px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #66bb6a, #9ccc65);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 30px rgba(102, 187, 106, 0.6);
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-ring i {
+            font-size: 45px;
+            color: white;
+        }
+
+        .logo-container h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 6px;
+        }
+
+        .logo-container p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .form-floating {
+            margin-bottom: 22px;
+        }
+
+        .form-control {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 14px;
+            color: white;
+            font-size: 14px;
+            padding: 16px 18px;
+            height: 58px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #66bb6a;
+            box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.2);
+            color: white;
+        }
+
+        .form-floating label {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+        }
+
+        .help-text {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 6px;
+            display: block;
+        }
+
+        .btn-register {
+            width: 100%;
+            padding: 17px;
+            background: linear-gradient(135deg, #66bb6a, #9ccc65);
+            border: none;
+            border-radius: 14px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 15px;
+            box-shadow: 0 10px 30px rgba(102, 187, 106, 0.5);
+        }
+
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 187, 106, 0.7);
+        }
+
+        .benefits-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .benefits-box h6 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .benefit-item i {
+            color: #9ccc65;
+            margin-right: 12px;
+            font-size: 16px;
+        }
+
+        .benefit-item span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .divider span {
+            padding: 0 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+        }
+
+        .login-link {
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #9ccc65;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .login-link a:hover {
+            color: #66bb6a;
+        }
+
+        .errorlist {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0 0 0;
+        }
+
+        .errorlist li {
+            background: rgba(244, 67, 54, 0.2);
+            border-left: 3px solid #f44336;
+            color: #ffcdd2;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+
+    <div class="container-fluid">
+        <div class="register-container">
+            <div class="glass-card">
+                <div class="logo-container">
+                    <div class="logo-ring">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h1>Create Your Account</h1>
+                    <p>Join the smart farming revolution</p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="id_username" name="username" placeholder="Username" required>
+                        <label for="id_username"><i class="fas fa-user-plus"></i> Username</label>
+                    </div>
+                    {{ form.username.errors }}
+                    {% if form.username.help_text %}
+                        <span class="help-text">{{ form.username.help_text }}</span>
+                    {% endif %}
+
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="id_password1" name="password1" placeholder="Password" required>
+                        <label for="id_password1"><i class="fas fa-lock"></i> Password</label>
+                    </div>
+                    {{ form.password1.errors }}
+                    {% if form.password1.help_text %}
+                        <span class="help-text">{{ form.password1.help_text }}</span>
+                    {% endif %}
+
+                    <div class="form-floating">
+                        <input type="password" class="form-control" id="id_password2" name="password2" placeholder="Confirm Password" required>
+                        <label for="id_password2"><i class="fas fa-lock"></i> Confirm Password</label>
+                    </div>
+                    {{ form.password2.errors }}
+
+                    <button type="submit" class="btn-register">
+                        <i class="fas fa-user-check"></i> CREATE ACCOUNT
+                    </button>
+                </form>
+
+                <div class="benefits-box">
+                    <h6>What You'll Get:</h6>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>AI-powered weed & pest detection</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Personalized crop recommendations</span>
+                    </div>
+                    <div class="benefit-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Track farm health over time</span>
+                    </div>
+                </div>
+
+                <div class="divider">
+                    <span>Already have an account?</span>
+                </div>
+                <div class="login-link">
+                    <a href="{% url 'login' %}">Sign In Here →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
